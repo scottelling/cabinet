@@ -200,6 +200,7 @@ Cabinet no longer treats the browser terminal as the only way to run AI work.
 - **Current defaults** are structured local adapters: `claude_local` for Claude Code and `codex_local` for Codex CLI.
 - **The web terminal is staying** as a first-class interactive surface for direct CLI sessions and future terminal-native features such as Cabinet-managed tmux-like workspaces.
 - **Hosted agents can browse the public web** through Cabinet's read-only browser service. Sources and captures stay visible in the conversation, while sign-ins and external mutations remain blocked.
+- **Every hosted agent can raise a persistent distress call** from a conversation, job, or heartbeat. Cabinet also detects repeated tool loops, pauses unsafe runs, keeps an incident history, and can deliver one-way alerts to Microsoft Teams.
 
 ---
 
@@ -246,6 +247,10 @@ cp .env.example .env.local
 | `CABINET_LOGIN_PBKDF2_ITERS` | `600000` | PBKDF2 iteration count for the auth token. Lower only for constrained hardware. |
 | `CABINET_LOGIN_MAX_ATTEMPTS` / `_WINDOW_MS` / `_LOCKOUT_MS` / `CABINET_LOGIN_GLOBAL_MAX` | `10` / `900000` / `900000` / `60` | Login rate-limit tuning (per-client + global failed-attempt buckets). |
 | `DOMAIN` | `localhost` | Domain for the app. |
+| `CABINET_TEAMS_DISTRESS_WEBHOOK_URL` | _(empty)_ | Optional Microsoft Teams Workflow URL for persistent agent distress-call delivery. It can also be saved in Settings -> Notifications. |
+
+Agent behavior, Teams setup, persistence, and safety boundaries are documented
+in **[docs/DISTRESS_CALL.md](docs/DISTRESS_CALL.md)**.
 
 ### Authentication
 
@@ -334,3 +339,38 @@ MIT License
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=cabinetai/cabinet&type=date&legend=top-left" />
  </picture>
 </a>
+
+---
+
+## Start here
+
+Read this after the root `AGENTS.md`.
+
+### Read Every Session
+
+1. `docs/BRAIN.md` for the current customized product state.
+2. `docs/CUSTOMIZATIONS.md` for behavior that an official update must preserve.
+3. `docs/LEDGER.md` for recent work and open loops.
+
+### Route By Task
+
+| Task | Read |
+|---|---|
+| Official Cabinet update | `docs/CUSTOMIZATIONS.md`, `docs/DEPLOYMENT.md`, `.github/workflows/upstream-update-check.yml` |
+| Deployment or environment | `docs/DEPLOYMENT.md`, `/Users/scott/ScottAI/02_Operating_Layer/continuity/DEPLOYMENT_AND_SESSION_SOURCE_OF_TRUTH.md` |
+| Authentication or public access | `docs/AUTH.md`, `docs/BRAIN.md` |
+| Mobile interface | `docs/MOBILE_RESPONSIVE_PRD.md`, `docs/DESIGN_PRD.md` |
+| Agents, tasks, or providers | `docs/PROVIDER-CLI.md`, `docs/TASKS.md`, `docs/TASKS_CONVERSATIONS_PRD.md` |
+| Agent web research or remote browser | `docs/AGENT_BROWSER.md`, `docs/CUSTOMIZATIONS.md` |
+| Agent distress calls or Teams alerts | `docs/DISTRESS_CALL.md`, `docs/CUSTOMIZATIONS.md` |
+| Storage or hosted runtime | `docs/CLOUD_PRD.md`, `docs/CUSTOMIZATIONS.md` |
+
+### Validation
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+An upstream update is not complete until Scott-specific behavior is checked in a preview and the relevant automated checks pass.

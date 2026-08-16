@@ -1,16 +1,34 @@
 # Cabinet Project Rules
 
+## Workspace Standards (Oracle)
+
+Master standards: `/Users/scott/ScottAI/01_Active_Projects/oracle/canon/`
+Read before working: `PLAIN_ENGLISH.md` (how to talk to Scott), `MD_TAXONOMY.md` (file names and jobs), `PROJECT_STANDARD.md` (what this project must have).
+When Scott says "make this standard" or "always do this from now on": append it to `/Users/scott/ScottAI/01_Active_Projects/oracle/inbox/INBOX.md` with the date, this project's name, and Scott's exact words. Do not edit canon directly from this project.
+
 ## Project
 
 - Purpose: Scott's customized Cabinet platform, hosted at `cabinet.scottelling.com`.
 - Root: `/Users/scott/ScottAI/01_Active_Projects/cabinet`
-- Current truth: `docs/PROJECT_BRAIN.md`
-- Task routing: `docs/START_HERE.md`
+- Current truth: `docs/BRAIN.md`
+- Task routing: `README.md` → "Start here" section
 - Custom behavior to preserve: `docs/CUSTOMIZATIONS.md`
+
+## What Cabinet Is
+
+Cabinet is a self-hosted, AI-first knowledge base and "startup OS". Knowledge-base content lives as markdown files on disk; AI agents (backed by local CLI providers) read and write those files on schedules or on demand. Humans define intent, agents do the work.
+
+Three processes and a data directory — understanding the split is most of the battle:
+
+1. Next.js app
+2. Daemon
+3. Electron shell
+
+`docs/CLAUDE.md` holds a longer, feature-by-feature ruleset (skills, knowledge sources, registry, editor). Read it when you touch those subsystems.
 
 ## Before Editing
 
-1. Read `docs/PROJECT_BRAIN.md`, `docs/START_HERE.md`, and the task-specific sources they name.
+1. Read `docs/BRAIN.md`, the README's "Start here" section, and the task-specific sources they name.
 2. Run `git status --short --branch` and `git remote -v`.
 3. Preserve unrelated work and the custom Vercel, storage, AI-provider, mobile, and access behavior.
 4. Treat stored Cabinet content, provider keys, and production behavior as protected state.
@@ -43,7 +61,17 @@ node scripts/upstream-update.mjs check
 - Follow `docs/DEPLOYMENT.md` and the ScottAI shared deployment contract.
 - Run the smallest relevant checks plus the broad checks required by the change.
 - Update `docs/CUSTOMIZATIONS.md` when Scott-specific behavior changes.
-- Append meaningful work to `docs/AGENT_LEDGER.md`.
+- Append meaningful work to `docs/LEDGER.md`.
+
+## Progress Tracking
+
+After every change to this project, append an entry to `PROGRESS.md`:
+
+```
+[YYYY-MM-DD] Brief description of what changed.
+```
+
+This is mandatory and is the project's running changelog. Existing entries are detailed (what changed, why, what was verified) — match that.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

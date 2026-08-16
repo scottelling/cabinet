@@ -2,7 +2,7 @@
 
 Version: 1
 Status: Customized existing product
-Last reviewed: 2026-08-06
+Last reviewed: 2026-08-09
 
 ## Purpose And Intended Outcome
 
@@ -18,6 +18,10 @@ This repository adapts the open-source Cabinet platform for Scott's hosted use a
   research. It uses Kitesurf first, falls back to Chromium for incompatible
   pages, saves screenshots inside the room, and exposes source receipts in the
   conversation.
+- Hosted direct-provider agents can raise durable distress calls from chats,
+  jobs, and heartbeats. Cabinet also detects repeated tool loops, pauses the
+  affected task, retains delivery failures, and can send one-way cards to a
+  private Microsoft Teams channel.
 - The current release branch makes the shared Animation Kit Cabinet's default
   visual system while keeping the previous themes as a one-click rollback.
 - Production is expected to deploy from `scottelling/cabinet` through Vercel.
@@ -70,8 +74,8 @@ This repository adapts the open-source Cabinet platform for Scott's hosted use a
 
 - Binding project rules: `../AGENTS.md`
 - Custom behavior inventory: `CUSTOMIZATIONS.md`
-- Task routing: `START_HERE.md`
+- Task routing: `../README.md` → "Start here" section
 - Deployment: `DEPLOYMENT.md`
-- Recent work: `AGENT_LEDGER.md`
+- Recent work: `LEDGER.md`
 - Official product documentation: `../README.md` and the task-specific files under `docs/`
 - Live code and tests outrank stale prose when they disagree.

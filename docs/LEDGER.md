@@ -2,6 +2,16 @@
 
 Append meaningful work receipts. Preserve prior entries.
 
+## 2026-08-16 — Oracle migration: standard .md names + workspace pointer
+
+- Agent: Claude Code (Oracle migration pass)
+- Renames: `docs/PROJECT_BRAIN.md` → `docs/BRAIN.md`; `docs/AGENT_LEDGER.md` → `docs/LEDGER.md`; `docs/START_HERE.md` folded into `README.md` under "## Start here" and deleted.
+- Root `CLAUDE.md`: unique content (project overview, three-process split, `docs/CLAUDE.md` pointer, PROGRESS.md rule) merged into `AGENTS.md`; shrunk to `Read AGENTS.md.` (`docs/CLAUDE.md` left in place intentionally).
+- `AGENTS.md`: added the Workspace Standards (Oracle) pointer block; updated references to the renamed files.
+- Reference sweep: updated live references to the old names across docs and config.
+- Left at root per project notes: `PROGRESS.md`, `CHANGELOG.md`, `TELEMETRY.md`, `RELEASE_NOTES_v0.4.0.md`.
+- Branch: `agent/distress-call` (pre-existing dirty files untouched beyond required doc renames/edits).
+
 ## 2026-08-06 — Safe official-update foundation
 
 - Agent: Codex
@@ -260,3 +270,27 @@ Append meaningful work receipts. Preserve prior entries.
 - Open loops:
   - Real Cloudflare browsing remains off until an account ID and scoped Browser
     Run token are saved in Cabinet Settings.
+
+## 2026-08-09 — Agent distress calls prepared
+
+- Agent: Codex
+- Scope: Added a durable distress-call path for hosted direct-provider agents,
+  automatic repeated-loop protection, a real Notifications screen, and
+  one-way Microsoft Teams Workflow delivery.
+- Useful result:
+  - Every hosted agent can request help from a conversation, job, or heartbeat.
+  - Cabinet saves and redacts each incident before attempting external
+    delivery, so a Teams outage does not erase the call for help.
+  - Help and critical incidents pause the affected task; repeated identical
+    tool outcomes and consecutive tool failures also stop and raise an incident.
+  - Settings now connects Teams, sends a test, shows persistent history, retries
+    failed delivery, and lets Scott acknowledge or resolve an incident.
+- Verification:
+  - Focused service and adapter tests pass. Full release and browser proof are
+    still in progress and must replace this line before merge.
+- Release:
+  - Not deployed yet. Add the pull request, production source, deployment, and
+    live check after release.
+- Open loops:
+  - A real Teams delivery cannot be proven until Scott creates a private Teams
+    Workflow webhook and saves it in Cabinet.
